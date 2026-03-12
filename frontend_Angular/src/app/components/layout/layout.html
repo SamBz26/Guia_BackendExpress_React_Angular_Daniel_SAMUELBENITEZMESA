@@ -1,0 +1,34 @@
+<header class="header">
+    <div class="header-left">
+        <!-- Logo dinamico: muestra imagen si existe, si no, cuadro teal-->
+        <div class="logo" *ngIf="!logoNegocio"></div>
+        <img *ngIf="logoNegocio" [src]="logoNegocio" alt="Logo" class=""> <!-- *ngIf (Directiva Estructural)
+Es una herramienta que decide si un elemento del HTML debe existir o no en la pantalla basándose en una condición. [ src ](Property Binding)
+Se usa para enlazar una propiedad de un elemento HTML (en este caso, la fuente de una imagen) con una variable de tu archivo TypeScript (.ts).-->
+        <!-- Mostrar el titulo solo si es administrador -->
+        <h1 *ngIf="usuario?.rol_nombre === 'Administrador'">Panel Administrativo de Usuarios</h1>
+        <h1 *ngIf="usuario?.rol_nombre === 'Administrador'"> Bienvenido, {{ usuario?.nombre }}</h1>
+    </div>
+
+    <div class="header-right">
+        <a routerLink="/perfil" class="perfil-link">
+            <i class="bii bi-person-circle"></i>
+            <span>Mi Perfil</span>
+        </a>
+        <span class="user-name">{{ usuario?.nombre || 'Usuario' }}</span>
+        <span class="user-role">{{ usuario?.nombre || 'Rol desconocido' }}</span>
+        <button class="logout-btn" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+</header>
+
+<!--Navbar visible solo para administradores-->
+<nav class"navbar" *ngIf="usuario?.rol_nombre === 'Administrador'">
+        <a routerLink="/usuarios" routerLinkActive="active">Usuarios</a>
+        <a routerLink="/roles" routerLinkActive="active">Roles</a>
+        <a routerLink="/permisos" routerLinkActive="active">Permisos</a>
+        <a routerLink="/negocios" routerLinkActive="active">Negocio</a>
+</nav>
+
+<!--Contneido prinicipal para TODOS los usuarios-->
+<main class="main-content">
+    <router-outlet></router-outlet> <!-- Router Outlet: Es un marcador de posición en tu plantilla HTML donde Angular insertará el componente correspondiente según la ruta actual. -->
